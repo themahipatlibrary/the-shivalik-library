@@ -1,0 +1,5 @@
+.shivalik-applications/
+node_modules/
+dist/
+.vercel/
+.env*

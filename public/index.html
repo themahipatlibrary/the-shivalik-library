@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d1713">
+  <meta name="description" content="The Shivalik Library in Koharwalia, Kubersthan, Kushinagar. Explore the study space and apply for library membership.">
+  <title>The Shivalik Library | Kushinagar</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/library.webp" as="image">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js?v=text-intake" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="The Shivalik Library home">
+        <span class="brand-mark icon" aria-hidden="true">menu_book</span>
+        <span class="brand-name">The Shivalik <small>Library</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false" hidden>
+        <span class="icon" aria-hidden="true">menu</span>
+      </button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="#top">Home</a>
+        <a href="#membership">Membership</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <a class="button button-outline header-action" href="#membership">
+        Join the library <span class="icon" aria-hidden="true">arrow_outward</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow">A study space in Kushinagar</p>
+        <h1 id="hero-heading">Space to focus.<br><em>Room to grow.</em></h1>
+        <p class="hero-description">A quiet library for reading, revision, and exam preparation in Koharwalia, Kubersthan.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#membership">
+            Apply for membership <span class="icon" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a class="hero-location" href="#visit">
+            <span class="icon" aria-hidden="true">location_on</span> Find us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="membership" id="membership" aria-labelledby="membership-heading">
+      <div class="container membership-layout">
+        <div class="membership-intro">
+          <p class="eyebrow section-eyebrow">Membership</p>
+          <h2 id="membership-heading">Join the<br> <em>library.</em></h2>
+          <p>Tell us a little about yourself to apply for membership at The Shivalik Library.</p>
+          <a class="help-link" href="tel:+917408004031">
+            <span class="help-icon icon" aria-hidden="true">call</span>
+            <span><small>Need help joining?</small><strong>+91 74080 04031</strong></span>
+          </a>
+        </div>
+
+        <form class="application" id="application" action="/api/applications" method="post" aria-labelledby="application-heading">
+          <h3 id="application-heading">Joining form</h3>
+          <p>Fields marked * are required.</p>
+          <fieldset class="application-fields" aria-label="Application details">
+            <label>Full name <span aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Joining date <span aria-hidden="true">*</span><input name="joiningDate" type="date" required></label>
+            <label>Phone number <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+            <label>Alternative phone number<input name="alternatePhone" type="tel" maxlength="24"></label>
+            <label>Preparing for any exam?<input name="exam" maxlength="120"></label>
+            <label>Aadhaar or other ID number <span aria-hidden="true">*</span><input name="idNumber" maxlength="40" aria-describedby="id-tip" required><small id="id-tip">For masked Aadhaar, enter the last four digits.</small></label>
+            <label class="field-wide">Address <span aria-hidden="true">*</span><textarea name="address" rows="3" maxlength="500" autocomplete="street-address" required></textarea></label>
+            <div class="field-wide"><button type="submit" class="button button-dark">Submit application <span class="icon" aria-hidden="true">arrow_forward</span></button></div>
+          </fieldset>
+          <p class="application-status" id="application-status" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="visit" aria-label="Contact and location">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="The Shivalik Library home">
+            <span class="brand-mark icon" aria-hidden="true">menu_book</span>
+            <span class="brand-name">The Shivalik <small>Library</small></span>
+          </a>
+        </div>
+        <div class="footer-contact">
+          <h2>Contact</h2>
+          <a href="mailto:manager.shivalik@gmail.com"><span class="icon" aria-hidden="true">mail</span> manager.shivalik@gmail.com</a>
+          <a href="tel:+917408004031"><span class="icon" aria-hidden="true">call</span> +91 74080 04031</a>
+        </div>
+        <div class="footer-visit">
+          <h2>Visit us</h2>
+          <address>Near ATM, Koharwalia,<br>Kubersthan, Kushinagar</address>
+          <a class="directions-link" href="https://www.google.com/maps/search/?api=1&amp;query=Near+ATM%2C+Koharwalia%2C+Kubersthan%2C+Kushinagar" target="_blank" rel="noopener noreferrer">Get directions <span class="icon" aria-hidden="true">arrow_outward</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <small>© The Shivalik Library</small>
+        <a href="#top">Back to top <span class="icon" aria-hidden="true">arrow_outward</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

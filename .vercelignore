@@ -1,0 +1,9 @@
+.env*
+.shivalik-applications/
+generated_images/
+library-files/
+scratch/
+shared/
+google-form.json
+create-google-form.gs
+website-intake.gs
