@@ -1,6 +1,14 @@
+const header = document.querySelector('.site-header');
 const menuToggle = document.querySelector('.menu-toggle');
 const menuIcon = menuToggle.querySelector('.icon');
-const navigation = document.querySelector('#navigation');
+
+function updateHeader() {
+  header.classList.toggle('is-floating', window.scrollY > 56);
+}
+
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);
 
 function setMenuOpen(open) {
   menuToggle.setAttribute('aria-expanded', String(open));
@@ -10,9 +18,16 @@ function setMenuOpen(open) {
 
 menuToggle.hidden = false;
 menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false'));
-navigation.addEventListener('click', (event) => {
+header.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenuOpen(false);
 });
+document.addEventListener('pointerdown', (event) => {
+  if (!header.contains(event.target) && menuToggle.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
+});
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+});
+window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenuOpen(false));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
     setMenuOpen(false);
